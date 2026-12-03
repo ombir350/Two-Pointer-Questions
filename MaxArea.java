@@ -1,0 +1,28 @@
+public class MaxArea {
+    public static int maxArea(int[] height) {
+        int n=height.length;
+        int left=0;
+        int right=n-1;
+        int ans=0;
+        while(left<right){
+            int width=right-left;
+            int height_=Math.min(height[left],height[right]);
+            int currwt=width*height_;
+            ans=Math.max(ans,currwt);
+            if (height[left]<height[right]){
+                left++;
+            }
+            else{
+                right--;
+            }
+        }
+        return ans;
+    }
+    public static void main (String[]args){
+        int []height = {1,8,6,2,5,4,8,3,7};
+        System.out.print(maxArea(height));
+    }
+}
+
+//time complexity=0(n);
+//space complexity=0(1);
